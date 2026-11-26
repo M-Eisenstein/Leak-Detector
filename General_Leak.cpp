@@ -142,7 +142,7 @@ void setup() {
 
   // HomeKit setup FIRST (uses port 80)
   homeSpan.begin(Category::Bridges, "Leak Monitor");
-  homeSpan.setPairingCode("46637726");
+  homeSpan.setPairingCode("46637726"); // CHANGE IF YOU WANT NEW PAIRING CODE
   homeSpan.setControlPin(0);
   homeSpan.setWifiCredentials(ssid, password);
   
@@ -152,7 +152,7 @@ void setup() {
       new Characteristic::Name("Leak Sensor");
     new DEV_LeakSensor();
   
-  Serial.println("\n📱 HomeKit Pairing Code: 4663-7726");
+  Serial.println("\n📱 HomeKit Pairing Code: 4663-7726"); // CHANGE IF YOU WANT NEW PAIRING CODE
 
   // Access Point setup
   WiFi.softAP(ap_ssid, ap_password);
