@@ -140,7 +140,7 @@ void setup() {
 
   // HomeKit setup FIRST (uses port 80)
   homeSpan.begin(Category::Bridges, "Sewage Monitor");
-  homeSpan.setPairingCode("46637726");
+  homeSpan.setPairingCode("46637726"); // CHANGE IF YOU WANT NEW PAIRING CODE
   homeSpan.setControlPin(0);
   homeSpan.setWifiCredentials(ssid, password);
   
