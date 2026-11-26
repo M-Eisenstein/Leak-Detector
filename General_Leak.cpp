@@ -142,7 +142,7 @@ void setup() {
 
   // HomeKit setup FIRST (uses port 80)
   homeSpan.begin(Category::Bridges, "Leak Monitor");
-  homeSpan.setPairingCode("46637726"); // CHANGE IF YOU WANT NEW PAIRING CODE
+  homeSpan.setPairingCode("25523553"); // CHANGE IF YOU WANT NEW PAIRING CODE
   homeSpan.setControlPin(0);
   homeSpan.setWifiCredentials(ssid, password);
   
@@ -152,26 +152,42 @@ void setup() {
       new Characteristic::Name("Leak Sensor");
     new DEV_LeakSensor();
   
-  Serial.println("\n📱 HomeKit Pairing Code: 4663-7726"); // CHANGE IF YOU WANT NEW PAIRING CODE
+  Serial.println("\n📱 HomeKit Pairing Code: 2552-3553"); // CHANGE IF YOU WANT NEW PAIRING CODE
 
   // Access Point setup
   WiFi.softAP(ap_ssid, ap_password);
-  Serial.println("✅ Access Point started");
-  Serial.print("AP IP: ");
+ 
+  Serial.println("\nAccess Point started!");
+  Serial.print("Wi-Fi Name: ");
+  Serial.println(ap_ssid);
+  Serial.print("AP IP Address: ");
   Serial.println(WiFi.softAPIP());
 
+  
   // Start web server on port 8080
   server.on("/", handleRoot);
   server.on("/water", handleWater);
   server.begin();
 
-  Serial.println("✅ HTTP server started on port 8080");
+    Serial.println("\nHTTP server started on port 8080");
+
   Serial.println("\n========================================");
-  Serial.println("Access web interface at:");
-  Serial.println("  http://192.168.1.173:8080");
-  Serial.println("  http://192.168.4.1:8080");
+  Serial.println("       LEAK MONITOR DASHBOARD");
+  Serial.println("========================================");
+
+  Serial.print("Dashboard URL: http://");
+  Serial.print(WiFi.softAPIP());
+  Serial.println(":8080");
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.print("Home Wi-Fi URL: http://");
+    Serial.print(WiFi.localIP());
+    Serial.println(":8080");
+  }
+
   Serial.println("========================================\n");
 }
+
 
 void loop() {
   homeSpan.poll();
