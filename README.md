@@ -28,6 +28,14 @@ Power Supply (I used 5V USB)
 const char* ssid = "YOUR_WIFI_SSID";  
 const char* password = "YOUR_WIFI_PASSWORD";  
 
+# **Wiring**
+Connect the water sensor to the ESP32 using the following connections:
+
+| Water Sensor Pin | ESP32 Pin |
+|---|---|
+| VCC | GPIO 25 |
+| AO (Analog Output) | GPIO 34 |
+| GND | GND |
 
 # **Using**
 Upload the code to the ESP32. To connect to an Apple device, open the "Home" app and add an accessory. Click More Options and select the sensor. Enter the access code (Default I set:"2552-3553" or with a new one you create), and you're done.
