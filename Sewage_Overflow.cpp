@@ -140,7 +140,7 @@ void setup() {
 
   // HomeKit setup FIRST (uses port 80)
   homeSpan.begin(Category::Bridges, "Sewage Monitor");
-  homeSpan.setPairingCode("46637726"); // CHANGE IF YOU WANT NEW PAIRING CODE
+  homeSpan.setPairingCode("25523553"); // CHANGE IF YOU WANT NEW PAIRING CODE
   homeSpan.setControlPin(0);
   homeSpan.setWifiCredentials(ssid, password);
   
@@ -150,7 +150,7 @@ void setup() {
       new Characteristic::Name("Sewage Overflow Sensor");
     new DEV_SewageOverflow();
   
-  Serial.println("\n HomeKit Pairing Code: 4663-7726");
+  Serial.println("\n HomeKit Pairing Code: 2552-3553"); // CHANGE IF YOU WANT NEW PAIRING CODE
 
   // Access Point setup
   WiFi.softAP(ap_ssid, ap_password);
