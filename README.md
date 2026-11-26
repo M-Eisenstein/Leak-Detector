@@ -30,7 +30,7 @@ const char* password = "YOUR_WIFI_PASSWORD";
 
 
 # **Using**
-Upload the code to the ESP32. To connect to an Apple device, open the "Home" app and add an accessory. Click More Options and select the sensor. Enter the access code (4663-7726), and you're done.
+Upload the code to the ESP32. To connect to an Apple device, open the "Home" app and add an accessory. Click More Options and select the sensor. Enter the access code (Default I set:"4663-7726" or with a new one you create), and you're done.
 
 
 <sub>This project is licensed under the MIT License — feel free to use and modify it.</sub>
